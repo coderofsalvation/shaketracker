@@ -96,8 +96,8 @@ int Loader_IT::load_samples() {
 	string aux_string;
 	int i;
 
-	(void*)sample_offset=malloc(header.smpnum*4);
-	(void*)sample=malloc(sizeof(IT_Sample*)*header.smpnum);
+	sample_offset=(Uint32 *)malloc(header.smpnum*4);
+	sample=(Loader_IT::IT_Sample**)malloc(sizeof(IT_Sample*)*header.smpnum);
 
 	file_read.seek(0xC0+header.ordnum+header.insnum*4);
 
@@ -172,8 +172,8 @@ int Loader_IT::load_instruments() {
 	string aux_string;
 	int i;
 
-	(void*)instrument_offset=malloc(header.insnum*4);
-	(void*)instrument=malloc(sizeof(IT_Instrument*)*header.insnum);
+	instrument_offset=(Uint32 *)malloc(header.insnum*4);
+	instrument=(Loader_IT::IT_Instrument**)malloc(sizeof(IT_Instrument*)*header.insnum);
 
 	file_read.seek(0xC0+header.ordnum);
 
@@ -290,8 +290,8 @@ int Loader_IT::load_patterns() {
         Uint32 *pattern_offset;	
 	int i;
 
-	(void*)pattern_offset=malloc(header.patnum*4);
-	(void*)pattern=malloc(sizeof(Pattern*)*header.patnum);
+	pattern_offset=(Uint32*)malloc(header.patnum*4);
+	pattern=(Pattern**)malloc(sizeof(Pattern*)*header.patnum);
 
 	file_read.seek(0xC0+header.ordnum+header.insnum*4+header.smpnum*4);
 

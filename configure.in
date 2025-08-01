@@ -24,8 +24,10 @@ AC_PROG_RANLIB
 ##AM_PROG_LIBTOOL   si usaba libtool hacia cosas raras!
 
 ## search for libsigc++
-AM_PATH_SIGC(1.0.1,,AC_MSG_ERROR([Cant find libsigc++!]))
-AM_PATH_GTKMM(1.2.4,,AC_MSG_ERROR([Cant find gtk--!]))
+#AM_PATH_SIGC(1.0.1,,AC_MSG_ERROR([Cant find libsigc++!]))
+#AM_PATH_GTKMM(1.2.4,,AC_MSG_ERROR([Cant find gtk--!]))
+PKG_CHECK_MODULES([SIGC], [sigc++-2.0 >= 2.12.1], [], [as_fn_error $? "Cannot find libsigc++ >= 2.12.1!" "$LINENO" 5])
+PKG_CHECK_MODULES([GTKMM], [gtkmm-2.0 >= 2.0.0], [], [as_fn_error $? "Cannot find gtkmm-2.0" "$LINENO" 5])
 ## Debugging
 
 AC_ARG_ENABLE(debug,

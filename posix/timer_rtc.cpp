@@ -53,7 +53,7 @@ void* Timer_RTC::thread_callback(void* data) {
 
 	Timer_RTC *dangit;
 
-	(void*)dangit=data;
+	dangit=(Timer_RTC*)data;
 
 	dangit->callback();
 

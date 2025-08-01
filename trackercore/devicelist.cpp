@@ -50,7 +50,8 @@ bool User_Device_List::load_device_from_reader(File_Reader *file_reader) {
 
 	bool had_success=false;
 	Uint8 header[10];
-        Uint8 banks_amount;
+  Uint8 banks_amount;
+  Uint8 temp;
 	int i,j;
 	int device_number;
 	string tmp_string;
@@ -74,9 +75,12 @@ bool User_Device_List::load_device_from_reader(File_Reader *file_reader) {
 		if (i>0) device[device_number]->instrument_map.add_bank();
 
 		device[device_number]->instrument_map.bank[i]->name=file_reader->get_pascal_string();
-		file_reader->get_byte((Uint8)device[device_number]->instrument_map.bank[i]->bank_select_method);
-		file_reader->get_byte((Uint8)device[device_number]->instrument_map.bank[i]->MSB);
-		file_reader->get_byte((Uint8)device[device_number]->instrument_map.bank[i]->LSB);
+    temp = (Uint8)(Uint8)device[device_number]->instrument_map.bank[i]->bank_select_method;
+		file_reader->get_byte(temp);
+    temp = (Uint8)(Uint8)device[device_number]->instrument_map.bank[i]->MSB;
+		file_reader->get_byte(temp);
+    temp = (Uint8)(Uint8)device[device_number]->instrument_map.bank[i]->LSB;
+		file_reader->get_byte(temp);
 		device[device_number]->instrument_map.bank[i]->custom_bank_select_string=file_reader->get_pascal_string();
 		
 		for (j=0;j<128;j++) device[device_number]->instrument_map.bank[i]->patch_names[j]=file_reader->get_pascal_string();

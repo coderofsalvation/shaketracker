@@ -121,6 +121,7 @@ string File_Reader::get_pascal_string() {
 
 	string aux_string;
 	Uint8 length;
+  Uint8 temp;
 	char aux_char;
 	int i;
 
@@ -129,8 +130,8 @@ string File_Reader::get_pascal_string() {
 	get_byte(length);
 
 	for (i=0;i<length;i++) {
-
-		get_byte((Uint8)aux_char);
+    temp = (Uint8)aux_char;
+		get_byte(temp);
 		aux_string=aux_string+aux_char;
 	}
 

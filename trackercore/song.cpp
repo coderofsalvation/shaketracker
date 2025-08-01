@@ -53,7 +53,7 @@ void Song::reset() {
 
 /* TRACK MANAGING */
 
-void Song::add_track(int p_columns=1){
+void Song::add_track(int p_columns){
         char name[3]={'0','0',0};
 	string rname;
 

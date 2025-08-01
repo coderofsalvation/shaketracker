@@ -18,7 +18,10 @@
 #ifndef TYPEDEFS_H
 #define TYPEDEFS_H
 
+using namespace std;
+
 #include <string>
+#include <cstring>
 #include <iostream>
 enum Error {
         SUCCESS=0,

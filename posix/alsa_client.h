@@ -23,6 +23,8 @@
 #include <alsa/asoundlib.h>
 #include "midi_client.h"
 #include <list>
+
+using namespace std;
 /**
   *@author Juan Linietsky
   */

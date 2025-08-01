@@ -263,7 +263,7 @@ void Alsa_Client::dispatch_events() {
       				seq_play_event(&ev); */
 			} break;
 
-#if SND_LIB_MINOR >= 6
+//#if SND_LIB_MINOR >= 6
 #define snd_seq_addr_equal(a,b)	((a)->client == (b)->client && (a)->port == (b)->port)
 	
 			case SND_SEQ_EVENT_PORT_SUBSCRIBED: {
@@ -294,30 +294,30 @@ void Alsa_Client::dispatch_events() {
                 		} */
                 		
 			} break;
-#else
-			case SND_SEQ_EVENT_PORT_USED: {
-			
-                		if (! ctxp->active) {
-                			if (! start_sequencer(ctxp)) {
-                				snd_seq_free_event(aevp);
-                				return 0;
-                			}
-                		}
-                		ctxp->used++;
-			} break;
-
-                 	case SND_SEQ_EVENT_PORT_UNUSED: {
-                 	
-                 		/*
-                 		if (ctxp->active) {
-                 			ctxp->used--;
-                 			if (ctxp->used <= 0) {
-                 				snd_seq_free_event(aevp);
-                 				return 1;
-                 			}
-                 		} */
-			} break;
-#endif
+//#else
+//			case SND_SEQ_EVENT_PORT_USED: {
+//			
+//                		if (! ctxp->active) {
+//                			if (! start_sequencer(ctxp)) {
+//                				snd_seq_free_event(aevp);
+//                				return 0;
+//                			}
+//                		}
+//                		ctxp->used++;
+//			} break;
+//
+//                 	case SND_SEQ_EVENT_PORT_UNUSED: {
+//                 	
+//                 		/*
+//                 		if (ctxp->active) {
+//                 			ctxp->used--;
+//                 			if (ctxp->used <= 0) {
+//                 				snd_seq_free_event(aevp);
+//                 				return 1;
+//                 			}
+//                 		} */
+//			} break;
+//#endif
 		
 			default: {
 				/*printf("Unsupported event %d\n", aevp->type);*/

@@ -52,7 +52,7 @@ void* Timer_SigAlarm::thread_callback(void* data) {
 
 	Timer_SigAlarm *dangit;
 
-	(void*)dangit=data;
+	dangit=(Timer_SigAlarm *)data;
 
 	dangit->callback();
 

@@ -24,7 +24,7 @@ Pattern_Editor::Pattern_Editor(){
 
 	song=NULL;
 
-	noteincr=noteincr_qwerty;
+  memcpy(noteincr, noteincr_qwerty, sizeof(noteincr_qwerty));
 	cursor_spacing=1;
 	default_octave=4;
 

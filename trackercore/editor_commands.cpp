@@ -59,7 +59,7 @@ int Pattern_Editor::GetInsertLimit() {
 
 }
 
-void Pattern_Editor::cursor_step_up(int amount=1) {
+void Pattern_Editor::cursor_step_up(int amount) {
 
 	
 	int limit=locked_to_pattern?GetLowerLimit():0;
@@ -81,7 +81,7 @@ void Pattern_Editor::cursor_step_up(int amount=1) {
 
 }
 
-void Pattern_Editor::cursor_step_down(int amount=1) {
+void Pattern_Editor::cursor_step_down(int amount) {
 
         int limit;
 

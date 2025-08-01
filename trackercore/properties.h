@@ -19,7 +19,7 @@
 #define PROPERTIES_H
 
 #include "typedefs.h"
-#include <hash_map>
+#include <ext/hash_map>
 #include <stdio.h>
 #include "file_reader.h"
 #include "file_writer.h"
@@ -39,7 +39,7 @@ class Properties {
 
 	struct string_hash {
 
-		hash< char* > hasher;
+    __gnu_cxx::hash< char* > hasher;
 		int operator() ( const string& S ) const { return hasher( S.c_str() ); };
 	};
 
@@ -48,14 +48,14 @@ class Properties {
 		string value;
 	};
 
-	typedef hash_map<string,Property,string_hash> Property_List;
+	typedef __gnu_cxx::hash_map<string,Property,string_hash> Property_List;
 
 	struct Section {
 
 		Property_List property_list;
 	};
 
-	typedef hash_map<string,Section,string_hash> Section_List;
+	typedef __gnu_cxx::hash_map<string,Section,string_hash> Section_List;
 
 	Section_List section_list;
 

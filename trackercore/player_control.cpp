@@ -44,7 +44,7 @@ void Player::play_row_realtime(int p_pattern,int p_row) {
 	parser.parse_row(p_pattern,p_row);
         if (lock!=NULL) lock->release();
 }
-void Player::play(int p_mode=PLAY_SONG,int p_start=0,int p_row_start=0,int p_order_start=-1) {
+void Player::play(int p_mode,int p_start,int p_row_start,int p_order_start) {
 
         if (lock!=NULL) lock->grab();
 
