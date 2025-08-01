@@ -1,0 +1,3 @@
+timer_winthreads.o: timer_winthreads.cpp timer_winthreads.h
+timer_winthreads.cpp :
+timer_winthreads.h :

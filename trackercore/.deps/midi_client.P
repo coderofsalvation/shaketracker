@@ -1,0 +1,3 @@
+midi_client.o: midi_client.cpp midi_client.h
+midi_client.cpp :
+midi_client.h :

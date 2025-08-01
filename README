@@ -1,0 +1,19 @@
+ShakeTracker
+------------
+
+
+This is a MIDI tracker. It's meant to be for midi.
+It doesnt use midi clocks, it's meant for realtime tracking(editing)
+while playing the patterns, just like in a tracker.
+The aim of this tracker is to make a midi sequencer that is used exactly
+like a tracker. Several people, used to composing in Impulse Tracker, got
+the hang of it in just minutes.
+
+The engine is extremely flexible.. so request all kind of little features
+you want, and i'm probably not going to have much problem implementing.
+
+Well, report bugs!!!
+Juan Linietsky! - mail to coding@reduz.com.ar
+
+
+

@@ -1,0 +1,62 @@
+SONG SPEED/INFO (variables).(F12)
+(for global keys, look at the bottom)
+
+
+Song Speed:
+
+Rows per Quarter Note (RPQ): This defines how many rows make up a quarter note (figure #4).
+
+Tempo: Defines how many quarter notes are played in a minute.
+
+Song Info:
+
+Title: name your song
+
+Author: name yourself
+
+Comments: any comments about the song
+
+Logo:
+
+Quite lame, aint it? I'd really appreciate a better one!
+
+
+
+
+
+---------
+
+GLOBAL KEYS
+
+
+
+ESC - file menu
+F1- section help
+F2- pattern screen
+F3- instrument screen
+F5 - play song
+F6 - play current pattern
+F7 - play song from cursor
+F8 - stop
+shift-F8 - panic
+
+F11 - Order list
+F12 - Global variables
+
+numpad / (slash) - decrease editing octave
+numpad * (asterisk) - increase editing octave
+
+--
+For more help, questions, requests,  etc - mail me at - coding@reduz.com.ar
+
+
+
+
+
+
+
+
+
+
+
+

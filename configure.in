@@ -1,0 +1,138 @@
+## $Id: configure.in,v 1.9 2001/11/28 10:54:51 reduz Exp $
+##
+## -- How to use the Automake / Autoconf build system --
+##
+##  After download the CVS source:
+##      First, use the command:
+##       "aclocal ; autoconf ; autoheader ; automake -a ; ./configure"
+##      Then, you can use make at any time to rebuild when you modify a source.
+##
+##  If you already have done that, and you change configure.in or a 
+##  Makefile.am, go to the top dir and do a:
+##      "autoreconf ; ./configure"
+##
+## -- Configure.in TODO List --
+## 
+##  
+## IF YOU ADD MORE DIRECTORIES, SEE THE END OF THE FILE!!!
+
+AC_INIT
+AM_INIT_AUTOMAKE(shaketracker,0.4.6)
+AC_PROG_CC
+AC_PROG_CXX
+AC_PROG_RANLIB 
+##AM_PROG_LIBTOOL   si usaba libtool hacia cosas raras!
+
+## search for libsigc++
+AM_PATH_SIGC(1.0.1,,AC_MSG_ERROR([Cant find libsigc++!]))
+AM_PATH_GTKMM(1.2.4,,AC_MSG_ERROR([Cant find gtk--!]))
+## Debugging
+
+AC_ARG_ENABLE(debug,
+[  --enable-debug    Turn on debugging],
+[case "${enableval}" in
+  yes) debug=true ;;
+  no)  debug=false ;;
+  *) AC_MSG_ERROR(bad value ${enableval} for --enable-debug) ;;
+esac],[debug=false])
+AM_CONDITIONAL(DEBUG, test x$debug = xtrue)
+
+## Profiling
+
+AC_ARG_ENABLE(profile,
+[  --enable-profile    Turn on profiling support for gprof],
+[case "${enableval}" in
+  yes) profile=true ;;
+  no)  profile=false ;;
+  *) AC_MSG_ERROR(bad value ${enableval} for --enable-profile) ;;
+esac],[profile=false])
+AM_CONDITIONAL(PROFILE, test x$profile = xtrue)
+
+## Optimization
+
+AC_ARG_ENABLE(optimization,
+[  --enable-optimization    Turn on compiler optimization],
+[case "${enableval}" in
+  yes) optimization=true ;;
+  no)  optimization=false ;;
+  *) AC_MSG_ERROR(bad value ${enableval} for --enable-optimization) ;;
+esac],[optimization=false])
+AM_CONDITIONAL(OPTIMIZATION, test x$optimization = xtrue)
+
+## Super-optimization
+
+AC_ARG_ENABLE(optimization_more,
+[  --enable-optimization-more   Turn on MORE compiler optimization],
+[case "${enableval}" in
+  yes) optimization_more=true ;;
+  no)  optimization_more=false ;;
+  *) AC_MSG_ERROR(bad value ${enableval} for --enable-optimization-more) ;;
+esac],[optimization_more=false])
+AM_CONDITIONAL(OPTIMIZATION_MORE, test x$optimization_more = xtrue)
+
+############## Compiler flags setting ###############
+OTHER_LIBS=""
+
+CXXFLAGS_DBG=""
+if test $debug = "true";
+then
+   AC_MSG_RESULT(Enabling debugging (-g))
+   CXXFLAGS_DBG="-g -Wall"
+fi 
+
+CXXFLAGS_PROF=""
+if test $profile = "true";
+then
+   AC_MSG_RESULT(Enabling profiling (-p))
+   CXXFLAGS_PROF="-p"
+fi
+
+CXXFLAGS_OPT=""
+if test $optimization = "true"
+then
+   AC_MSG_RESULT(Enabling optimization (-O2))
+    CXXFLAGS_OPT="-O2"
+fi
+
+if test $optimization_more = "true"
+then
+   AC_MSG_RESULT(Enabling more optimization (-O3))
+   CXXFLAGS_OPT="-O3"
+fi
+
+AC_SUBST(OTHER_LIBS)
+
+CXXFLAGS_SIGC=$(sigc-config --cflags)
+CXXFLAGS_GTKMM=$(gtkmm-config --cflags)
+
+CXXFLAGS_OS_SPECIFIC=" -DPOSIX_ENABLED "
+#CXXFLAGS_SOUND_SPECIFIC=" -DOSS_ENABLED "
+CXXFLAGS_SOUND_SPECIFIC=" -DALSA_ENABLED "
+
+
+if test "$parm" = "--build-win32" 
+then
+        CXXFLAGS_OS_SPECIFIC=" -DWIN32_ENABLED "
+	CXXFLAGS_SOUND_SPECIFIC=" "
+fi
+  
+
+
+
+CXXFLAGS="$CXXFLAGS_OPT $CXXFLAGS_DBG $CXXFLAGS_PROF $CXXFLAGS_SIGC $CXXFLAGS_GTKMM $CXXFLAGS_OS_SPECIFIC $CXXFLAGS_SOUND_SPECIFIC -g3"
+
+
+## When you add new directories / subdirs with Makefile.am files,
+## please add the base_dir/subdir/Makefile line to this macro. 
+##
+## Dont forget to add the base dirs to the toplevel Makefile.am "SUBDIRS" tag.
+##
+##
+AC_OUTPUT( Makefile             
+           trackercore/Makefile
+	   interface_gtk/Makefile
+	   posix/Makefile
+	   win32/Makefile	
+	   program/Makefile
+	   )  
+

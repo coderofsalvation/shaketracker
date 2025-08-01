@@ -1,0 +1,31 @@
+This file contains any messages produced by compilers while
+running configure, to aid debugging if configure makes a mistake.
+
+configure:583: checking for a BSD compatible install
+configure:636: checking whether build environment is sane
+configure:693: checking whether make sets ${MAKE}
+configure:739: checking for working aclocal
+configure:752: checking for working autoconf
+configure:765: checking for working automake
+configure:778: checking for working autoheader
+configure:791: checking for working makeinfo
+configure:807: checking for gcc
+configure:920: checking whether the C compiler (gcc  ) works
+configure:936: gcc -o conftest    conftest.c  1>&5
+configure:962: checking whether the C compiler (gcc  ) is a cross-compiler
+configure:967: checking whether we are using GNU C
+configure:995: checking whether gcc accepts -g
+configure:1031: checking for c++
+configure:1063: checking whether the C++ compiler (c++  ) works
+configure:1079: c++ -o conftest    conftest.C  1>&5
+configure:1105: checking whether the C++ compiler (c++  ) is a cross-compiler
+configure:1110: checking whether we are using GNU C++
+configure:1138: checking whether c++ accepts -g
+configure:1172: checking for ranlib
+configure:1246: checking for sigc-config
+configure:1282: checking for libsigc++ - version >= 1.0.1
+configure:1337: checking if libsigc++ sane
+configure:1384: c++ -o conftest -g -O2 -I/usr/lib/sigc++-1.0/include -I/usr/include/sigc++-1.0   conftest.C  -lsigc -lpthread 1>&5
+configure:1470: checking for gtkmm-config
+configure:1506: checking for GTK-- - version >= 1.2.4
+configure:1620: c++ -o conftest -g -O2 -I/usr/lib/gtkmm/include -I/usr/include/gtk-1.2 -I/usr/include/glib-1.2 -I/usr/lib/glib/include -I/usr/X11R6/include -I/usr/lib/sigc++-1.0/include -I/usr/include/sigc++-1.0   conftest.C  -rdynamic -L/usr/lib -L/usr/X11R6/lib -lgtkmm -lgdkmm -lgtk -lgdk -lgmodule -lglib -ldl -lXi -lXext -lX11 -lm -lsigc -lpthread 1>&5

@@ -1,0 +1,42 @@
+SYSTEM
+
+
+Here you can choose to enable/disable hardware devices.
+While not very useful in unixes (since you can just
+open/close all or change devices in runtime), 
+this is a must under Windows.. because softsynths cant 
+be plugged/unplugged without rebooting.
+
+Nothing else here really works yet.. ;)
+
+
+
+
+
+---------
+
+GLOBAL KEYS
+
+
+
+ESC - file menu
+F1- section help
+F2- pattern screen
+F3- instrument screen
+F5 - play song
+F6 - play current pattern
+F7 - play song from cursor
+F8 - stop
+shift-F8 - panic
+
+F11 - Order list
+F12 - Global variables
+
+numpad / (slash) - decrease editing octave
+numpad * (asterisk) - increase editing octave
+
+--
+For more help, questions, requests,  etc - mail me at - coding@reduz.com.ar
+
+
+

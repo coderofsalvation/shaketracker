@@ -1,0 +1,251 @@
+/***************************************************************************
+                          pattern.cpp  -  description
+                             -------------------
+    begin                : Thu Jan 18 2001
+    copyright            : (C) 2001 by c0del4rvi4
+    email                : reduz@anime.com.ar
+ ***************************************************************************/
+
+/***************************************************************************
+ *                                                                         *
+ *   This program is free software; you can redistribute it and/or modify  *
+ *   it under the terms of the GNU General Public License as published by  *
+ *   the Free Software Foundation; either version 2 of the License, or     *
+ *   (at your option) any later version.                                   *
+ *                                                                         *
+ ***************************************************************************/
+
+#include "pattern.h"
+
+
+Note Pattern::empty_note;
+
+Pattern::Pattern(){
+	data_lock=Mutex_Lock::create_mutex();
+	if (data_lock==NULL) ERROR("A pattern was created without mutex!\n");
+
+	note_count=0;
+	last_request_valid=false;
+	length=64;
+	width=1;
+	empty=true;
+}
+
+Pattern::~Pattern(){
+
+	delete data_lock;
+}
+bool Pattern::check_for_empty_pattern() {
+
+	int i;
+
+	if (empty) return true;
+
+	for (i=0;i<width;i++) {
+
+		if (!column[i].empty()) {
+
+			return false;
+		}
+
+	}
+	return true;
+}
+
+void Pattern::process_insert_request(int p_column,int p_row,Note p_note) {
+
+//	Column::const_iterator I;
+
+	if ( p_note==empty_note ) {
+//		I=column[p_column].find(p_row);
+                if (!empty) {
+
+			note_count -= column[p_column].erase(p_row);
+			if (check_for_empty_pattern()) {
+
+				column.clear();
+				empty=true;
+			}
+		}
+
+	} else {
+
+		if (empty) {
+
+			column.resize(width);
+			empty=false;
+		}
+
+		if ( column[p_column].find(p_row)==column[p_column].end() ) note_count++;
+		column[p_column][p_row]=p_note;
+	}
+
+
+}
+
+Note Pattern::process_retrieve_request(int p_column,int p_row) {
+
+	Column::const_iterator I;
+
+	Note tmp_result;
+
+	tmp_result.clear();
+
+	if (empty) return tmp_result;
+
+	I=column[p_column].find(p_row);
+
+	if ( I!=column[p_column].end() ) {
+
+		tmp_result=column[p_column][p_row];
+	} else {
+
+		tmp_result=empty_note;
+	}
+
+	return tmp_result;
+}
+Note Pattern::get_note(int p_column, int p_row) {
+
+	Note tmp_result;
+
+	if (data_lock!=NULL) data_lock->grab();
+
+	if ((p_column==storage_note_column) && (p_row==storage_note_row) && last_request_valid) {
+
+		tmp_result=aux_storage_note;
+	} else {
+
+		tmp_result=process_retrieve_request(p_column,p_row);
+	}
+
+	if (data_lock!=NULL) data_lock->release();
+
+	return tmp_result;
+}
+
+Note& Pattern::get_note_ref(int p_column, int p_row) {
+
+	if (data_lock!=NULL) data_lock->grab();
+
+	Note empty_note;
+
+	if ( last_request_valid ) {
+
+		process_insert_request(storage_note_column,storage_note_row,aux_storage_note);
+	}
+
+
+	if ( (p_column>=width) || (p_row>=length) || (p_column<0) || (p_row<0) ) {
+
+		ERROR("It wants a note from " << p_column << "," << p_row);
+		aux_storage_note=empty_note;
+		last_request_valid=false;
+
+	} else {
+
+		last_request_valid=true;
+		storage_note_column=p_column;
+		storage_note_row=p_row;
+
+		aux_storage_note=process_retrieve_request(p_column,p_row);
+	}
+
+	if (data_lock!=NULL) data_lock->release();
+
+	return aux_storage_note;
+}
+
+void Pattern::set_length(int p_length) {
+
+	int i;
+	Column::iterator I;		
+
+
+	if ( (p_length<1) || (p_length>MAX_PATTERN_LENGTH) ) return;
+
+
+	if (data_lock!=NULL) data_lock->grab();
+
+
+	if (empty) {
+
+		length=p_length;
+
+	} else if (length<p_length) {
+
+       		for (i=0;i<width;i++) {
+
+       			for (I=column[i].begin();I!=column[i].end();I++) {
+
+
+       				if (I->first>=length) column[i].erase(I->first);
+       			}
+       		}
+
+       	} else if (length>p_length) {
+
+       		for (i=0;i<width;i++) {
+
+       			for (I=column[i].begin();I!=column[i].end();I++) {
+
+
+       				if (I->first>=p_length) column[i].erase(I->first);
+       			}
+       		}
+       	}
+
+       	length=p_length;
+	
+
+	if (data_lock!=NULL) data_lock->release();
+
+}
+void Pattern::clear() {
+
+
+	if (data_lock!=NULL) data_lock->grab();
+	
+	empty=true;
+	column.clear();
+	last_request_valid=false;
+	storage_note_column=-1;
+	storage_note_row=-1;
+
+	if (data_lock!=NULL) data_lock->release();
+
+}
+void Pattern::set_width(int p_width) {
+
+	if (data_lock!=NULL) data_lock->grab();
+
+	if (!empty) {
+
+		column.resize(p_width);
+	}
+	
+	width=p_width;
+
+	if (storage_note_column>=width) {
+
+		last_request_valid=false;
+	}
+
+	if (data_lock!=NULL) data_lock->release();
+}
+
+int Pattern::get_width() {
+
+	return width;
+}
+
+int Pattern::get_length() {
+
+	return length;
+}
+
+int Pattern::get_note_count() {
+
+	return note_count;
+}
+

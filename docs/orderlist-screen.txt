@@ -1,0 +1,55 @@
+ORDER LIST.(F11) 
+(for global keys, look at the bottom)
+
+
+This describes the order in which patterns are played.
+the song plays until it finds a "..."
+
+... = nothing
+123 (or any other number) = pattern
++++ = go to next order (break) (used for decoration/organization)
+
+
+Keys:
+
+
+Numbers - write pattern
+Page up - go up 8 orders
+Page Down - go up 8 orders
+Insert - insert a blank order
+Delete - delete an order
+"." (period) - clear order (places "...")
+"+" (add) - insert break (places "+++")
+N - writes the previous order +1 (if the order above is 001, will write 002, and so on)
+
+
+
+
+---------
+
+GLOBAL KEYS
+
+
+
+ESC - file menu
+F1- section help
+F2- pattern screen
+F3- instrument screen
+F5 - play song
+F6 - play current pattern
+F7 - play song from cursor
+F8 - stop
+shift-F8 - panic
+
+F11 - Order list
+F12 - Global variables
+
+numpad / (slash) - decrease editing octave
+numpad * (asterisk) - increase editing octave
+
+--
+For more help, questions, requests,  etc - mail me at - coding@reduz.com.ar
+
+
+
+

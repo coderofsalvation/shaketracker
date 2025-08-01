@@ -1,0 +1,42 @@
+CHEESETRACKER!
+--------------
+0.4.5
+-----
+-even yet more bugfixes
+-IT file import
+-Help system
+
+
+v0.4.4
+------
+-yet more bugfixes
+-corrected midi format 0 export a bit but WMP _STILL_ dislikes it
+-status info panel
+-speedups
+-misc interface improvements
+-some new player features (Dxx/Rxx working nicely now)
+
+v0.4.2
+------
+
+-more bugfixes
+-fixed midi format 0 export, bur Windows Media Player dislikes it!
+-Status panel, FINALLY implemented.
+
+
+v0.4.1
+------
+
+-bugfixes
+-standard (Well, sorta.. heh) MIDI format 0 export
+
+v0.4.0
+------
+
+-this is a fully rewritten version of the tracker in C++.
+ nothing in common with the old one, just the name. new design
+ lots of new features, etc.
+ 
+v0.1.0
+-----
+initial release.. C version. very old stuff..

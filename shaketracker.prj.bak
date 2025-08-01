@@ -1,0 +1,120 @@
+# Anjuta Version 0.1.8
+Compatibility Level: 1
+
+<PROJECT_DESCRIPTION_START>
+Some description<PROJECT_DESCRIPTION_END>
+<CONFIG_PROGS_START>
+<CONFIG_PROGS_END>
+<CONFIG_LIBS_START>
+<CONFIG_LIBS_END>
+<CONFIG_HEADERS_START>
+<CONFIG_HEADERS_END>
+<CONFIG_CHARACTERISTICS_START>
+<CONFIG_CHARACTERISTICS_END>
+<CONFIG_LIB_FUNCS_START>
+<CONFIG_LIB_FUNCS_END>
+<CONFIG_ADDITIONAL_START>
+<CONFIG_ADDITIONAL_END>
+<CONFIG_FILES_START>
+<CONFIG_FILES_END>
+<MAKEFILE_AM_START>
+<MAKEFILE_AM_END>
+
+props.file.type=project
+
+anjuta.version=0.1.8
+anjuta.compatibility.level=1
+
+project.name=shaketracker
+project.type=GENERIC
+project.target.type=EXECUTABLE
+project.version=0.4.6
+project.author=red
+project.source.target=unknown
+
+# List of modules (directory or files) to be excluded from
+# symbol browsing and project listing.
+project.excluded.modules=intl
+
+project.has.gettext=0
+
+project.programming.language=C
+
+project.menu.entry=Unknown
+project.menu.group=Application
+project.menu.comment=No comment
+project.menu.icon=unknown_icon.xpm
+project.menu.need.terminal=0
+
+project.configure.options=
+
+anjuta.program.arguments=
+
+# This project has been blocked from overwriting the build files.
+# To unblock it, set it to 0, but at the same time, please make
+# sure to edit it properly.
+project.config.blocked=1
+
+project.config.disable.overwriting=1 1 1 1 1 1 1 1 1
+project.config.extra.modules.before=
+project.config.extra.modules.after=
+
+module.include.name=.
+module.include.type=
+module.include.expanded=0
+module.include.files= interface_gtk/interface.h interface_gtk/interface_font_draw.h interface_gtk/interface_popups.h interface_gtk/interface_value.h interface_gtk/interface_widget_orderlist.h interface_gtk/tracker.h interface_gtk/interface_status_widget.h posix/mutex_lock_pthreads.h posix/timer_rtc.h posix/timer_sigalarm.h posix/midioutdevice_oss.h posix/midioutdevice_alsa.h posix/alsa_client.h win32/midioutdevice_win32.h win32/mutex_lock_win32.h win32/timer_winthreads.h trackercore/defaultctrls.h trackercore/devicelist.h trackercore/editor.h trackercore/effect.h trackercore/effect_basic.h trackercore/effect_misc.h trackercore/effect_pitch.h trackercore/effect_special.h trackercore/effect_table.h trackercore/effect_tone_portamento.h trackercore/effect_volume.h trackercore/event_basic.h trackercore/event_execute.h trackercore/event_queue.h trackercore/file_operation.h trackercore/file_reader.h trackercore/file_writer.h trackercore/gm.h trackercore/instrument.h trackercore/instrumentmap.h trackercore/int_value.h trackercore/loader_it.h trackercore/midi_file_export.h trackercore/midiout_midifile_device.h trackercore/midioutdevice.h trackercore/midioutdevicemanager.h trackercore/mutex_lock.h trackercore/note.h trackercore/pattern.h trackercore/player.h trackercore/player_data.h trackercore/player_effect.h trackercore/player_interface.h trackercore/player_track.h trackercore/properties.h trackercore/song.h trackercore/timer.h trackercore/track.h trackercore/typedefs.h trackercore/midi_client.h
+
+module.source.name=.
+module.source.type=
+module.source.expanded=1
+module.source.files= interface_gtk/interface.cpp interface_gtk/interface_callbacks__system.cpp interface_gtk/interface_callbacks__track_properties.cpp interface_gtk/interface_callbacks__virtual_devices.cpp interface_gtk/interface_callbacks_pattern.cpp interface_gtk/interface_callbacks_popups.cpp interface_gtk/interface_disable.cpp interface_gtk/interface_font_draw.cpp interface_gtk/interface_keypressed_hack.cpp interface_gtk/interface_keys.cpp interface_gtk/interface_popups.cpp interface_gtk/interface_update.cpp interface_gtk/interface_value.cpp interface_gtk/interface_widget_orderlist.cpp interface_gtk/tracker.cpp interface_gtk/interface_status_widget.cpp interface_gtk/interface_load_icons.cpp interface_gtk/interface_help.cpp interface_gtk/interface_update_midi_events.cpp posix/mutex_lock_pthreads.cpp posix/timer_rtc.cpp posix/timer_sigalarm.cpp posix/midioutdevice_oss.cpp posix/midioutdevice_alsa.cpp posix/alsa_client.cpp program/shaketracker.cpp win32/midioutdevice_win32.cpp win32/timer_winthreads.cpp trackercore/devicelist.cpp trackercore/editor.cpp trackercore/editor_commands.cpp trackercore/editor_orderlist.cpp trackercore/editor_selection.cpp trackercore/effect.cpp trackercore/effect_basic.cpp trackercore/effect_table.cpp trackercore/effect_volume.cpp trackercore/event_execute.cpp trackercore/event_execute_cache.cpp trackercore/event_execute_utils.cpp trackercore/event_queue.cpp trackercore/file_operation.cpp trackercore/file_reader.cpp trackercore/file_writer.cpp trackercore/instrument.cpp trackercore/instrumentmap.cpp trackercore/int_value.cpp trackercore/loader_it.cpp trackercore/midi_file_export.cpp trackercore/midiout_midifile_device.cpp trackercore/midioutdevice.cpp trackercore/midioutdevicemanager.cpp trackercore/mutex_lock.cpp trackercore/pattern.cpp trackercore/player.cpp trackercore/player_control.cpp trackercore/player_data.cpp trackercore/player_effect.cpp trackercore/player_interface.cpp trackercore/player_timer.cpp trackercore/properties.cpp trackercore/song.cpp trackercore/song_load.cpp trackercore/song_save.cpp trackercore/timer.cpp trackercore/track.cpp trackercore/midi_client.cpp trackercore/editor_midi_in.cpp
+
+module.pixmap.name=.
+module.pixmap.type=
+module.pixmap.expanded=0
+module.pixmap.files= interface_gtk/sht.xpm icons/shake_16x16.xpm icons/.xvpics/shake_48x48.xpm icons/shake_48x48.xpm icons/shake_24x24.xpm
+
+module.data.name=.
+module.data.type=
+module.data.expanded=0
+module.data.files=
+
+module.help.name=.
+module.help.type=
+module.help.expanded=0
+module.help.files=
+
+module.doc.name=.
+module.doc.type=
+module.doc.expanded=0
+module.doc.files= AUTHORS COPYING ChangeLog INSTALL NEWS README TODO
+
+module.po.expanded=0
+module.po.files=
+
+compiler.options.supports=
+
+compiler.options.include.paths=. ..
+
+compiler.options.library.paths=
+
+compiler.options.libraries=
+
+compiler.options.libraries.selected=0
+
+compiler.options.defines=HAVE_CONFIG_H
+
+compiler.options.warning.buttons=0 0 1 1 0 1 0 0 0 0 0 0 0 1 0 0
+
+compiler.options.optimize.buttons=0 0 1 0
+
+compiler.options.other.buttons=1 0
+
+compiler.options.other.c.flags=
+
+compiler.options.other.l.flags=
+
+compiler.options.other.l.libs=
+
+project.source.paths=
+
